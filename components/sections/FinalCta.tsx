@@ -3,28 +3,46 @@ import { site, whatsappHref } from "@/content/site";
 import { Button } from "@/components/ui/Button";
 import { Phone, WhatsApp } from "@/components/ui/icons";
 
+type FinalCtaProps = {
+  eyebrow?: string;
+  title?: string;
+  lead?: string;
+  /** Mensagem do WhatsApp. */
+  message?: string;
+  ctaLabel?: string;
+  /** Keyframe do palco 3D (somente na home). */
+  scene?: string;
+};
+
 /** Seção 11 — Encerramento. O modelo 3D volta com um gesto de alcance. */
-export function FinalCta() {
+export function FinalCta({
+  eyebrow = finalCta.eyebrow,
+  title = finalCta.title,
+  lead = finalCta.lead,
+  message,
+  ctaLabel = "Agendar pelo WhatsApp",
+  scene = finalCta.scene,
+}: FinalCtaProps = {}) {
   return (
     <section
-      data-scene={finalCta.scene}
+      data-scene={scene || undefined}
       aria-labelledby="final-title"
       className="relative flex items-center py-16 md:py-20"
     >
       <div className="container-x">
         <div data-reveal className="max-w-[40rem]">
           <p data-reveal-item className="eyebrow tick text-accent">
-            {finalCta.eyebrow}
+            {eyebrow}
           </p>
           <h2 id="final-title" data-reveal-item className="display mt-6 text-balance text-[clamp(2.2rem,4.4vw,3.9rem)]">
-            {finalCta.title}
+            {title}
           </h2>
           <p data-reveal-item className="mt-6 max-w-[32rem] text-lg leading-relaxed text-on-dark">
-            {finalCta.lead}
+            {lead}
           </p>
           <div data-reveal-item className="mt-9 flex flex-wrap gap-3">
-            <Button href={whatsappHref()} icon={<WhatsApp size={18} />}>
-              Agendar pelo WhatsApp
+            <Button href={whatsappHref(message)} icon={<WhatsApp size={18} />}>
+              {ctaLabel}
             </Button>
             <Button href={site.phone.href} variant="ghost" icon={<Phone size={18} />}>
               {site.phone.display}

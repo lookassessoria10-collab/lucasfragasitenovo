@@ -21,6 +21,14 @@ export const site = {
   whatsapp: {
     number: "5571982608047",
     message: "Olá! Acessei o site e gostaria de agendar uma consulta com o Dr. Lucas Fraga.",
+    /**
+     * Mensagem por página de entrada. Usada pelos CTAs gerais da página e pelos
+     * botões globais (header e WhatsApp flutuante) quando o visitante está nela.
+     */
+    pages: {
+      "/medicina-regenerativa":
+        "Olá! Vi a página de medicina regenerativa do Dr. Lucas Fraga e gostaria de agendar uma avaliação.",
+    },
   },
   email: "falecom@drlucasfraga.com.br",
   instagram: { handle: "@lucasfragacunha", url: "https://www.instagram.com/lucasfragacunha/" },
@@ -44,6 +52,13 @@ export const site = {
 
 export function whatsappHref(message: string = site.whatsapp.message) {
   return `https://wa.me/${site.whatsapp.number}?text=${encodeURIComponent(message)}`;
+}
+
+/** Mensagem do WhatsApp para a rota atual (aceita barra final da exportação estática). */
+export function whatsappMessageFor(pathname: string | null) {
+  const path = (pathname ?? "/").replace(/\/+$/, "") || "/";
+  const pages: Record<string, string> = site.whatsapp.pages;
+  return pages[path] ?? site.whatsapp.message;
 }
 
 export const navigation = [

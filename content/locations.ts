@@ -1,12 +1,14 @@
 /**
  * Locais de atendimento.
- * Fonte: página "Locais de Atendimento" do site anterior (apenas nomes das instituições).
+ * Fonte: seção "Locais de atendimento" publicada em drlucasfraga.com.br (nomes, descrições e observações).
  * Endereços completos ainda não foram confirmados: preencha `address` quando validar
  * e o card passa a exibi-lo. Enquanto vazio, o link "Ver no mapa" usa a busca do Google Maps.
  */
 export type Clinic = {
   name: string;
   detail?: string;
+  /** Observação de atendimento exibida no card (ex.: "Apenas cirurgia"). */
+  note?: string;
   /** Endereço completo confirmado. */
   address?: string;
   /** Link de agendamento específico do local (opcional). */
@@ -28,8 +30,9 @@ export const serviceCities: ServiceCity[] = [
     coords: { lat: -12.97, lon: -38.5 },
     clinics: [
       { name: "Hospital Santa Izabel", detail: "Santa Casa da Bahia" },
-      { name: "Clínica Vida" },
       { name: "CORTE", detail: "Ortopedia e Traumatologia" },
+      { name: "IPS" },
+      { name: "Hospital Prohope" },
     ],
   },
   {
@@ -38,15 +41,19 @@ export const serviceCities: ServiceCity[] = [
     coords: { lat: -12.27, lon: -38.97 },
     clinics: [
       { name: "Santa Emília Ortopedia" },
-      { name: "HTO", detail: "Hospital Geral" },
+      { name: "HTO", detail: "Hospital Geral", note: "Apenas cirurgia" },
       { name: "Artrus", detail: "Ortopedia e Traumatologia" },
+      { name: "Cliort" },
     ],
   },
   {
     city: "Camaçari",
     state: "BA",
     coords: { lat: -12.7, lon: -38.32 },
-    clinics: [{ name: "Hospital Santa Helena", detail: "Hospital · Clínica · Laboratório" }],
+    clinics: [
+      { name: "Hospital Santa Helena", detail: "Hospital · Clínica · Laboratório" },
+      { name: "Prime Day Hospital", note: "Apenas cirurgia" },
+    ],
   },
   {
     city: "Candeias",

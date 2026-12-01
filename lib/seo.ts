@@ -71,6 +71,20 @@ export function articleJsonLd(article: Article) {
   };
 }
 
+/** Página informativa de tema médico (ex.: /medicina-regenerativa). */
+export function medicalPageJsonLd(page: { path: string; title: string; description: string }) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "MedicalWebPage",
+    name: page.title,
+    description: page.description,
+    inLanguage: "pt-BR",
+    url: `${site.url}${page.path}`,
+    audience: { "@type": "Patient" },
+    reviewedBy: { "@id": `${site.url}/#physician`, "@type": "Physician", name: site.name },
+  };
+}
+
 /** Serializa JSON-LD com escape de "<" (evita injeção de </script>). */
 export function jsonLdScript(data: unknown) {
   return { __html: JSON.stringify(data).replace(/</g, "\\u003c") };

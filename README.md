@@ -67,6 +67,9 @@ public/brand  public/images   logotipos e fotos
 ### Como editar
 
 - **Textos da home:** `content/home.ts`
+- **Página de medicina regenerativa (`/medicina-regenerativa`):** `content/regenerative.ts` — textos das 7 seções,
+  mensagens do WhatsApp e itens reservados para revisão (não publicados). Componentes em `components/regenerative/`;
+  a ilustração da abertura é SVG + GSAP, independente do palco 3D da home
 - **Contato / registro profissional:** `content/site.ts` (o RQE aparece automaticamente quando preenchido)
 - **Locais:** `content/locations.ts` — preencha `address` quando confirmar; enquanto vazio, "Ver no mapa" usa a busca do Google Maps
 - **Artigos:** adicione um objeto em `content/articles.ts`; página, listagem e sitemap são gerados sozinhos
@@ -139,3 +142,6 @@ antigo (`/sobre-mim`, `/blog`, `/fale-conosco`, `/conteudos/<slug>` …). Os slu
 - [ ] **Revisar os 9 artigos** (reescritos de forma resumida) e migrar os demais 21 do site antigo, que hoje redirecionam para `/conteudos`
 - [ ] Validar termos como "especialista" na comunicação, conforme registro de qualificação
 - [ ] Depoimentos de pacientes **não** foram incluídos por cautela com as regras de publicidade médica
+- [ ] **Medicina regenerativa** — Dr. Lucas revisar: textos de PRP (Res. CFM 2.464/2026), ondas de choque e SIS
+      (disponibilidade dos equipamentos e locais), manter ou retirar o bloco educativo do aspirado de medula óssea
+      (Parecer CFM 43/2016) e definir técnica/indicação do enxerto de tecido adiposo (reservado, fora da página)

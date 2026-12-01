@@ -2,8 +2,21 @@ import Image from "next/image";
 import { about } from "@/content/home";
 import { site } from "@/content/site";
 
+type AboutProps = {
+  eyebrow?: string;
+  subtitle?: string;
+  paragraphs?: readonly string[];
+  /** Faixa editorial com citação e retrato em fundo escuro. */
+  editorial?: boolean;
+};
+
 /** Seção 8 — Sobre o Dr. Lucas. Fotos reais, autoridade pela trajetória. */
-export function About() {
+export function About({
+  eyebrow = about.eyebrow,
+  subtitle = about.subtitle,
+  paragraphs = about.paragraphs,
+  editorial = true,
+}: AboutProps = {}) {
   return (
     <section id="sobre" aria-labelledby="about-title" className="surface-light relative z-10 bg-white text-ink">
       <div className="container-x grid gap-14 py-24 md:py-32 lg:grid-cols-12 lg:gap-16">
@@ -47,16 +60,16 @@ export function About() {
         {/* Texto + trajetória */}
         <div data-reveal className="lg:col-span-7 lg:pt-4">
           <p data-reveal-item className="eyebrow tick text-accent-ink">
-            {about.eyebrow}
+            {eyebrow}
           </p>
           <h2 id="about-title" data-reveal-item className="display mt-6 text-[clamp(2.2rem,5vw,4rem)]">
             {about.title}
           </h2>
           <p data-reveal-item className="mt-3 text-lg font-medium text-ink-soft">
-            {about.subtitle}
+            {subtitle}
           </p>
           <div data-reveal-item className="mt-8 max-w-[38rem] space-y-4 text-[1.05rem] leading-relaxed text-ink-soft">
-            {about.paragraphs.map((p) => (
+            {paragraphs.map((p) => (
               <p key={p}>{p}</p>
             ))}
           </div>
@@ -89,34 +102,36 @@ export function About() {
       </div>
 
       {/* Faixa editorial */}
-      <div className="relative overflow-hidden bg-navy-850 text-white">
-        <div className="container-x grid items-center lg:grid-cols-12">
-          <figure data-reveal className="relative z-10 py-20 lg:col-span-6 lg:py-28">
-            <svg viewBox="0 0 40 30" className="h-8 w-10 text-accent" aria-hidden="true">
-              <path
-                d="M0 30V17C0 7 5 1.5 15 0l1.5 4C10.5 5.5 8 9 8 13h7v17H0Zm24 0V17c0-10 5-15.5 15-17l1 4c-6 1.5-8.5 5-8.5 9H39v17H24Z"
-                fill="currentColor"
+      {editorial && (
+        <div className="relative overflow-hidden bg-navy-850 text-white">
+          <div className="container-x grid items-center lg:grid-cols-12">
+            <figure data-reveal className="relative z-10 py-20 lg:col-span-6 lg:py-28">
+              <svg viewBox="0 0 40 30" className="h-8 w-10 text-accent" aria-hidden="true">
+                <path
+                  d="M0 30V17C0 7 5 1.5 15 0l1.5 4C10.5 5.5 8 9 8 13h7v17H0Zm24 0V17c0-10 5-15.5 15-17l1 4c-6 1.5-8.5 5-8.5 9H39v17H24Z"
+                  fill="currentColor"
+                />
+              </svg>
+              <blockquote data-reveal-item className="display mt-6 text-balance text-[clamp(1.6rem,3vw,2.5rem)] leading-[1.15]">
+                {about.quote}
+              </blockquote>
+              <figcaption data-reveal-item className="mt-6 text-sm text-on-dark">
+                {site.name} · {site.crm}
+              </figcaption>
+            </figure>
+            <div className="relative -mx-5 h-[26rem] md:-mx-8 lg:col-span-6 lg:mx-0 lg:h-full lg:min-h-[34rem]">
+              <Image
+                src="/images/dr-lucas-fraga-editorial.jpg"
+                alt="Retrato editorial do Dr. Lucas Fraga"
+                fill
+                sizes="(max-width: 1024px) 100vw, 50vw"
+                className="object-cover object-[50%_25%]"
               />
-            </svg>
-            <blockquote data-reveal-item className="display mt-6 text-balance text-[clamp(1.6rem,3vw,2.5rem)] leading-[1.15]">
-              {about.quote}
-            </blockquote>
-            <figcaption data-reveal-item className="mt-6 text-sm text-on-dark">
-              {site.name} · {site.crm}
-            </figcaption>
-          </figure>
-          <div className="relative -mx-5 h-[26rem] md:-mx-8 lg:col-span-6 lg:mx-0 lg:h-full lg:min-h-[34rem]">
-            <Image
-              src="/images/dr-lucas-fraga-editorial.jpg"
-              alt="Retrato editorial do Dr. Lucas Fraga"
-              fill
-              sizes="(max-width: 1024px) 100vw, 50vw"
-              className="object-cover object-[50%_25%]"
-            />
-            <div className="absolute inset-0 bg-linear-to-b from-navy-850 via-transparent to-transparent lg:bg-linear-to-r" aria-hidden="true" />
+              <div className="absolute inset-0 bg-linear-to-b from-navy-850 via-transparent to-transparent lg:bg-linear-to-r" aria-hidden="true" />
+            </div>
           </div>
         </div>
-      </div>
+      )}
     </section>
   );
 }

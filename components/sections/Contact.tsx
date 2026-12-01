@@ -4,8 +4,32 @@ import { site, whatsappHref } from "@/content/site";
 import { ArrowUpRight, Instagram, Mail, Phone, Pin, Smartphone, WhatsApp } from "@/components/ui/icons";
 import { ServiceMap } from "./ServiceMap";
 
+type ContactProps = {
+  eyebrow?: string;
+  title?: string;
+  lead?: string;
+  /** Observação exibida abaixo da lista de locais. */
+  note?: string;
+  /** Mensagem do botão geral de WhatsApp. */
+  message?: string;
+  /** Mensagem do WhatsApp para cada cidade. */
+  cityMessage?: (city: string) => string;
+  /** Rótulo do botão geral de WhatsApp. */
+  ctaLabel?: string;
+};
+
+const defaultCityMessage = (city: string) => `Olá! Gostaria de agendar uma consulta com o Dr. Lucas Fraga em ${city}.`;
+
 /** Seção 9 — Locais de atendimento e contato. Conversão em primeiro plano. */
-export function Contact() {
+export function Contact({
+  eyebrow = contact.eyebrow,
+  title = contact.title,
+  lead = contact.lead,
+  note,
+  message,
+  cityMessage = defaultCityMessage,
+  ctaLabel = "Agendar pelo WhatsApp",
+}: ContactProps = {}) {
   return (
     <section id="contato" aria-labelledby="contact-title" className="relative z-10 overflow-hidden bg-navy-900">
       <div
@@ -16,13 +40,13 @@ export function Contact() {
         <div className="lg:col-span-7">
           <div data-reveal>
             <p data-reveal-item className="eyebrow tick text-accent">
-              {contact.eyebrow}
+              {eyebrow}
             </p>
             <h2 id="contact-title" data-reveal-item className="display mt-6 text-balance text-[clamp(2rem,4.6vw,3.7rem)]">
-              {contact.title}
+              {title}
             </h2>
             <p data-reveal-item className="mt-6 max-w-xl text-lg leading-relaxed text-on-dark text-pretty">
-              {contact.lead}
+              {lead}
             </p>
           </div>
 
@@ -32,7 +56,7 @@ export function Contact() {
                 <div>
                   <h3 className="display text-2xl md:text-[1.7rem]">{c.city}</h3>
                   <a
-                    href={whatsappHref(`Olá! Gostaria de agendar uma consulta com o Dr. Lucas Fraga em ${c.city}.`)}
+                    href={whatsappHref(cityMessage(c.city))}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="mt-3 inline-flex items-center gap-2 text-sm font-semibold text-accent hover:text-accent-soft"
@@ -45,6 +69,7 @@ export function Contact() {
                     <li key={clinic.name} className="rounded-2xl border border-white/8 bg-white/[0.03] p-4">
                       <p className="font-semibold text-white">{clinic.name}</p>
                       {clinic.detail && <p className="mt-0.5 text-sm text-on-dark">{clinic.detail}</p>}
+                      {clinic.note && <p className="mt-0.5 text-sm font-medium text-accent-soft">{clinic.note}</p>}
                       {clinic.address && <p className="mt-2 text-sm text-on-dark">{clinic.address}</p>}
                       <a
                         href={mapsSearchHref(clinic, c)}
@@ -61,6 +86,7 @@ export function Contact() {
               </li>
             ))}
           </ul>
+          {note && <p className="mt-6 max-w-xl text-sm leading-relaxed text-on-dark">{note}</p>}
         </div>
 
         <aside data-reveal className="space-y-5 lg:col-span-5 lg:pt-2" aria-label="Contato">
@@ -71,12 +97,12 @@ export function Contact() {
           <div data-reveal-item className="frame bg-navy-850/70 p-6 sm:p-8">
             <p className="eyebrow text-white/55">Fale com a equipe</p>
             <a
-              href={whatsappHref()}
+              href={whatsappHref(message)}
               target="_blank"
               rel="noopener noreferrer"
               className="mt-5 flex min-h-14 items-center justify-center gap-2.5 rounded-full bg-accent px-6 font-semibold text-navy-900 transition-colors hover:bg-accent-soft"
             >
-              <WhatsApp size={19} /> Agendar pelo WhatsApp
+              <WhatsApp size={19} /> {ctaLabel}
             </a>
             <ul className="mt-6 divide-y divide-white/8 text-[0.95rem]">
               <li>

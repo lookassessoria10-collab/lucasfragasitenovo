@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { navigation, site, whatsappHref } from "@/content/site";
+import { navigation, site, whatsappHref, whatsappMessageFor } from "@/content/site";
 import { Close, Menu, Phone, WhatsApp } from "@/components/ui/icons";
 import { Logo } from "@/components/ui/Logo";
 
@@ -106,7 +106,7 @@ export function Header() {
 
           <div className="flex items-center gap-2">
             <a
-              href={whatsappHref()}
+              href={whatsappHref(whatsappMessageFor(pathname))}
               target="_blank"
               rel="noopener noreferrer"
               className="hidden min-h-11 items-center gap-2 rounded-full bg-accent px-5 text-sm font-semibold text-navy-900 transition-colors hover:bg-accent-soft sm:inline-flex"
@@ -155,7 +155,7 @@ export function Header() {
           </nav>
           <div className="mt-auto space-y-3 pt-10">
             <a
-              href={whatsappHref()}
+              href={whatsappHref(whatsappMessageFor(pathname))}
               target="_blank"
               rel="noopener noreferrer"
               className="flex min-h-13 items-center justify-center gap-2.5 rounded-full bg-accent px-6 font-semibold text-navy-900"

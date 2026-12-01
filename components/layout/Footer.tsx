@@ -32,6 +32,11 @@ export function Footer() {
                 Todos os conteúdos
               </Link>
             </li>
+            <li>
+              <Link href="/medicina-regenerativa" className="transition-colors hover:text-white">
+                Medicina regenerativa
+              </Link>
+            </li>
           </ul>
         </nav>
 
@@ -63,7 +68,8 @@ export function Footer() {
       </div>
 
       <div className="border-t border-white/8">
-        <div className="container-x flex flex-col gap-3 py-7 text-xs leading-relaxed text-white/45 md:flex-row md:items-center md:justify-between">
+        {/* respiro para o botão flutuante do WhatsApp não cobrir a última linha (embaixo no celular, à direita no desktop) */}
+        <div className="container-x flex flex-col gap-3 pb-24 pt-7 md:pb-7 md:pr-24 text-xs leading-relaxed text-white/45 md:flex-row md:items-center md:justify-between">
           <p>
             {site.name} · {site.role} · {site.crm}
             {site.rqe ? ` · ${site.rqe}` : ""} · CNPJ {site.cnpj}

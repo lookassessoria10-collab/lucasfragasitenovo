@@ -1,11 +1,18 @@
-import { whatsappHref } from "@/content/site";
+"use client";
+
+import { usePathname } from "next/navigation";
+import { whatsappHref, whatsappMessageFor } from "@/content/site";
 import { WhatsApp } from "@/components/ui/icons";
 
-/** Acesso ao WhatsApp em qualquer ponto da página e tamanho de tela. */
+/**
+ * Acesso ao WhatsApp em qualquer ponto da página e tamanho de tela.
+ * A mensagem acompanha a página de entrada (ver `site.whatsapp.pages`).
+ */
 export function MobileCta() {
+  const pathname = usePathname();
   return (
     <a
-      href={whatsappHref()}
+      href={whatsappHref(whatsappMessageFor(pathname))}
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Agendar consulta pelo WhatsApp"

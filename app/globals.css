@@ -237,6 +237,51 @@
     }
   }
 
+  /* ---------- Medicina regenerativa: abertura ---------- */
+  .jf-pulse {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: jf-pulse 2.8s var(--ease-out-expo) infinite;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .jf-pulse {
+      animation: none;
+    }
+  }
+
+  /* ---------- Detalhes expansíveis (lista editorial) ---------- */
+  .disclosure > summary {
+    list-style: none;
+    cursor: pointer;
+  }
+  .disclosure > summary::-webkit-details-marker {
+    display: none;
+  }
+  .disclosure .disclosure-icon {
+    transition: transform 0.5s var(--ease-out-expo);
+  }
+  .disclosure[open] .disclosure-icon {
+    transform: rotate(45deg);
+  }
+  /* Abertura suave onde houver suporte; nos demais navegadores o detalhe abre direto. */
+  @supports (interpolate-size: allow-keywords) {
+    @media (prefers-reduced-motion: no-preference) {
+      .disclosure {
+        interpolate-size: allow-keywords;
+      }
+      .disclosure::details-content {
+        block-size: 0;
+        overflow: clip;
+        transition:
+          block-size 0.5s var(--ease-out-expo),
+          content-visibility 0.5s allow-discrete;
+      }
+      .disclosure[open]::details-content {
+        block-size: auto;
+      }
+    }
+  }
+
   /* ---------- Conteúdo de artigos ---------- */
   .prose-article h2 {
     font-family: var(--font-display);
@@ -282,6 +327,30 @@
   60%,
   100% {
     transform: translateY(260%);
+  }
+}
+
+/* Medicina regenerativa — abertura fixa no desktop com movimento: a ilustração se aproxima
+   da área destacada enquanto o texto permanece. Fora das camadas para vencer `relative`. */
+@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+  .joint-scroll {
+    height: 185vh;
+  }
+  .joint-scroll > .joint-sticky {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+  }
+}
+
+@keyframes jf-pulse {
+  0% {
+    transform: scale(0.6);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(1.9);
+    opacity: 0;
   }
 }
 
