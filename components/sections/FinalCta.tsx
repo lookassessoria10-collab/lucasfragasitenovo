@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { finalCta } from "@/content/home";
 import { site, whatsappHref } from "@/content/site";
 import { Button } from "@/components/ui/Button";
@@ -12,6 +13,8 @@ type FinalCtaProps = {
   ctaLabel?: string;
   /** Keyframe do palco 3D (somente na home). */
   scene?: string;
+  /** Composição visual opcional à direita do texto (desktop) ou abaixo dele (celular). */
+  visual?: ReactNode;
 };
 
 /** Seção 11 — Encerramento. O modelo 3D volta com um gesto de alcance. */
@@ -22,6 +25,7 @@ export function FinalCta({
   message,
   ctaLabel = "Agendar pelo WhatsApp",
   scene = finalCta.scene,
+  visual,
 }: FinalCtaProps = {}) {
   return (
     <section
@@ -29,8 +33,8 @@ export function FinalCta({
       aria-labelledby="final-title"
       className="relative flex items-center py-16 md:py-20"
     >
-      <div className="container-x">
-        <div data-reveal className="max-w-[40rem]">
+      <div className={visual ? "container-x grid items-center gap-14 lg:grid-cols-12 lg:gap-10" : "container-x"}>
+        <div data-reveal className={visual ? "max-w-[40rem] lg:col-span-7" : "max-w-[40rem]"}>
           <p data-reveal-item className="eyebrow tick text-accent">
             {eyebrow}
           </p>
@@ -49,6 +53,7 @@ export function FinalCta({
             </Button>
           </div>
         </div>
+        {visual && <div className="lg:col-span-5">{visual}</div>}
       </div>
     </section>
   );

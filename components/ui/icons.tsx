@@ -34,6 +34,30 @@ export const ArrowDown = (p: IconProps) => (
   </Base>
 );
 
+export const ArrowUp = (p: IconProps) => (
+  <Base {...p}>
+    <path d="M12 19V5M6 11l6-6 6 6" />
+  </Base>
+);
+
+export const Check = (p: IconProps) => (
+  <Base {...p}>
+    <path d="m5 12.5 4.5 4.5L19 7.5" />
+  </Base>
+);
+
+export const Pause = (p: IconProps) => (
+  <Base {...p}>
+    <path d="M9 6v12M15 6v12" />
+  </Base>
+);
+
+export const Play = (p: IconProps) => (
+  <Base {...p}>
+    <path d="M8 5.5v13l10-6.5-10-6.5Z" />
+  </Base>
+);
+
 export const ArrowUpRight = (p: IconProps) => (
   <Base {...p}>
     <path d="M7 17 17 7M8 7h9v9" />

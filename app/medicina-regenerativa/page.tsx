@@ -1,14 +1,16 @@
 import type { Metadata } from "next";
 import { RevealOnScroll } from "@/components/motion/RevealOnScroll";
-import { Explainer } from "@/components/regenerative/Explainer";
-import { Moments } from "@/components/regenerative/Moments";
+import { ActivityPath } from "@/components/regenerative/ActivityPath";
+import { DailyImpact } from "@/components/regenerative/DailyImpact";
+import { DoctorIntro } from "@/components/regenerative/DoctorIntro";
+import { InsuranceMarquee } from "@/components/regenerative/InsuranceMarquee";
+import { PainSelector } from "@/components/regenerative/PainSelector";
 import { RegenHero } from "@/components/regenerative/RegenHero";
 import { Resources } from "@/components/regenerative/Resources";
-import { About } from "@/components/sections/About";
 import { Contact } from "@/components/sections/Contact";
 import { FinalCta } from "@/components/sections/FinalCta";
 import {
-  regenerativeAbout,
+  regenerativeAnchors,
   regenerativeContact,
   regenerativeFinal,
   regenerativePath,
@@ -38,11 +40,12 @@ export const metadata: Metadata = {
 };
 
 /**
- * Medicina regenerativa em ortopedia.
- *   1 A dor do paciente (escuro, ilustração)  → 2 Como entra no tratamento (claro)
- *   3 Recursos (claro)  → 4 Quando procurar (escuro) → 5 Dr. Lucas (claro)
- *   6 Locais (escuro)   → 7 Chamada final (escuro profundo)
- * Header, Footer e WhatsApp flutuante vêm do layout raiz.
+ * Medicina regenerativa em ortopedia — narrativa do paciente:
+ *   1 Primeira dobra (sinto essa dor)       → 2 Convênios (faixa)
+ *   3 Onde a dor limita você (seletor)      → 4 Impacto na rotina
+ *   5 Possibilidades de tratamento          → 6 Quem vai avaliar
+ *   7 Locais de atendimento                 → 8 Encerramento
+ * Header, rodapé e WhatsApp (barra inferior no celular nesta rota) vêm do layout raiz.
  */
 export default function RegenerativeMedicinePage() {
   return (
@@ -50,23 +53,19 @@ export default function RegenerativeMedicinePage() {
       <RevealOnScroll />
       <main id="conteudo" className="relative z-10">
         <RegenHero />
-        <Explainer />
+        <InsuranceMarquee />
+        <PainSelector />
+        <DailyImpact />
         <Resources />
-        <Moments />
-        <About
-          eyebrow={regenerativeAbout.eyebrow}
-          subtitle={regenerativeAbout.subtitle}
-          paragraphs={regenerativeAbout.paragraphs}
-          editorial={false}
-        />
+        <DoctorIntro />
         <Contact
           eyebrow={regenerativeContact.eyebrow}
           title={regenerativeContact.title}
           lead={regenerativeContact.lead}
-          note={regenerativeContact.note}
           message={regenerativeWhatsapp.general}
           cityMessage={regenerativeWhatsapp.city}
           ctaLabel={regenerativeContact.ctaLabel}
+          insuranceLink={{ href: `#${regenerativeAnchors.insurance}`, label: regenerativeContact.insuranceLink }}
         />
         <div className="relative overflow-hidden border-t border-white/8 bg-navy-950">
           <div
@@ -80,6 +79,7 @@ export default function RegenerativeMedicinePage() {
             message={regenerativeWhatsapp.general}
             ctaLabel={regenerativeFinal.cta}
             scene=""
+            visual={<ActivityPath />}
           />
         </div>
       </main>

@@ -37,7 +37,10 @@ export const site = {
     android: "https://play.google.com/store/apps/details?id=br.com.lucas.fraga.app",
     ios: "",
   },
-  /** Convênios citados no site anterior — confirmar disponibilidade por local antes de publicar. */
+  /**
+   * Convênios: fonte única do site (faixa da medicina regenerativa e bloco de contato da home).
+   * Confirmar disponibilidade por local antes de publicar.
+   */
   insurance: [
     "Bradesco Saúde",
     "SulAmérica",
@@ -48,6 +51,9 @@ export const site = {
     "CASSI",
     "ASFEB",
   ],
+  /** Aviso único sobre cobertura, exibido junto à lista de convênios. */
+  insuranceNote:
+    "A disponibilidade de tratamentos e a cobertura dos convênios variam conforme a unidade. Consulte nossa equipe.",
 } as const;
 
 export function whatsappHref(message: string = site.whatsapp.message) {

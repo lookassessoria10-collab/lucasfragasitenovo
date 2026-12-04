@@ -1,7 +1,7 @@
 import { contact } from "@/content/home";
 import { mapsSearchHref, serviceCities } from "@/content/locations";
 import { site, whatsappHref } from "@/content/site";
-import { Instagram, Mail, Phone, Pin, Smartphone, WhatsApp } from "@/components/ui/icons";
+import { ArrowUp, Instagram, Mail, Phone, Pin, Smartphone, WhatsApp } from "@/components/ui/icons";
 import { ServiceMap } from "./ServiceMap";
 
 type ContactProps = {
@@ -16,6 +16,11 @@ type ContactProps = {
   cityMessage?: (city: string) => string;
   /** Rótulo do botão geral de WhatsApp. */
   ctaLabel?: string;
+  /**
+   * Quando a página já mostra os convênios em outro ponto, troca o bloco por um link discreto.
+   * Ex.: { href: "#convenios", label: "Consultar convênios" }.
+   */
+  insuranceLink?: { href: string; label: string };
 };
 
 const defaultCityMessage = (city: string) => `Olá! Gostaria de agendar uma consulta com o Dr. Lucas Fraga em ${city}.`;
@@ -29,6 +34,7 @@ export function Contact({
   message,
   cityMessage = defaultCityMessage,
   ctaLabel = "Agendar pelo WhatsApp",
+  insuranceLink,
 }: ContactProps = {}) {
   return (
     <section id="contato" aria-labelledby="contact-title" className="relative z-10 overflow-clip bg-navy-900">
@@ -82,9 +88,6 @@ export function Contact({
                             </span>
                           )}
                         </p>
-                        {(clinic.detail || clinic.address) && (
-                          <p className="mt-0.5 text-sm text-on-dark">{[clinic.detail, clinic.address].filter(Boolean).join(" · ")}</p>
-                        )}
                       </div>
                       <a
                         href={mapsSearchHref(clinic, c)}
@@ -102,6 +105,15 @@ export function Contact({
             ))}
           </ul>
           {note && <p className="mt-6 max-w-xl text-sm leading-relaxed text-on-dark">{note}</p>}
+          {insuranceLink ? (
+            <a
+              href={insuranceLink.href}
+              className="mt-6 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-white/80 underline decoration-white/25 underline-offset-[6px] transition-colors hover:text-white hover:decoration-accent"
+            >
+              {insuranceLink.label}
+              <ArrowUp size={15} className="text-accent" />
+            </a>
+          ) : (
           <div data-reveal className="frame mt-4 p-6 sm:p-8">
             <p className="eyebrow text-white/55">Convênios</p>
             <ul className="mt-4 flex flex-wrap gap-2">
@@ -111,10 +123,9 @@ export function Contact({
                 </li>
               ))}
             </ul>
-            <p className="mt-4 text-xs leading-relaxed text-on-dark">
-              A cobertura pode variar conforme o local de atendimento. Confirme com a equipe ao agendar.
-            </p>
+            <p className="mt-4 text-xs leading-relaxed text-on-dark">{site.insuranceNote}</p>
           </div>
+          )}
         </div>
 
         <aside data-reveal className="space-y-5 lg:sticky lg:top-28 lg:col-span-5 lg:self-start" aria-label="Contato">

@@ -1,13 +1,14 @@
 /**
  * Locais de atendimento.
  * Fonte: seção "Locais de atendimento" publicada em drlucasfraga.com.br (nomes, descrições e observações).
- * Endereços completos ainda não foram confirmados: preencha `address` quando validar
- * e o card passa a exibi-lo. Enquanto vazio, o link "Ver no mapa" usa a busca do Google Maps.
+ * Endereços completos ainda não foram confirmados: preencha `address` quando validar e o link
+ * "Mapa" passa a usá-lo. Enquanto vazio, o link usa a busca do Google Maps pelo nome e cidade.
  */
 export type Clinic = {
   name: string;
+  /** Referência interna (não exibida: os locais mostram só nome, sinalização e mapa). */
   detail?: string;
-  /** Observação de atendimento exibida no card (ex.: "Apenas cirurgia"). */
+  /** Sinalização funcional exibida na linha do local (ex.: "Apenas cirurgia"). */
   note?: string;
   /** Endereço completo confirmado. */
   address?: string;

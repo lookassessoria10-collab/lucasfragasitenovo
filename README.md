@@ -67,11 +67,16 @@ public/brand  public/images   logotipos e fotos
 ### Como editar
 
 - **Textos da home:** `content/home.ts`
-- **Página de medicina regenerativa (`/medicina-regenerativa`):** `content/regenerative.ts` — textos das 7 seções,
-  mensagens do WhatsApp e itens reservados para revisão (não publicados). Componentes em `components/regenerative/`;
-  a ilustração da abertura é SVG + GSAP, independente do palco 3D da home
+- **Página de medicina regenerativa (`/medicina-regenerativa`):** `content/regenerative.ts` — textos das 8 seções
+  (abertura com regiões, seletor "Onde a dor está limitando você?", impacto na rotina, possibilidades de tratamento,
+  médico, locais e encerramento), mensagens do WhatsApp e itens reservados para revisão (não publicados).
+  Componentes em `components/regenerative/`; a silhueta é SVG (`BodyFigure.tsx`), independente do palco 3D da home.
+  **Fotos do impacto na rotina:** coloque os arquivos em `public/images/rotina/` e preencha `image` em
+  `regenerativeImpact.items`; enquanto vazio, cada card mostra uma ilustração
+- **Convênios:** lista e aviso de cobertura em `content/site.ts` (`insurance`, `insuranceNote`) — fonte única
+  para a faixa da medicina regenerativa e o bloco de contato da home
 - **Contato / registro profissional:** `content/site.ts` (o RQE aparece automaticamente quando preenchido)
-- **Locais:** `content/locations.ts` — preencha `address` quando confirmar; enquanto vazio, "Ver no mapa" usa a busca do Google Maps
+- **Locais:** `content/locations.ts` — preencha `address` quando confirmar; enquanto vazio, "Mapa" usa a busca do Google Maps
 - **Artigos:** adicione um objeto em `content/articles.ts`; página, listagem e sitemap são gerados sozinhos
 - **Fotos:** substitua os arquivos em `public/images` mantendo os nomes
 - **Movimento do 3D:** `content/scene-keyframes.ts` (câmera, ângulos das articulações, destaques, rótulos)
@@ -145,3 +150,5 @@ antigo (`/sobre-mim`, `/blog`, `/fale-conosco`, `/conteudos/<slug>` …). Os slu
 - [ ] **Medicina regenerativa** — Dr. Lucas revisar: textos de PRP (Res. CFM 2.464/2026), ondas de choque e SIS
       (disponibilidade dos equipamentos e locais), manter ou retirar o bloco educativo do aspirado de medula óssea
       (Parecer CFM 43/2016) e definir técnica/indicação do enxerto de tecido adiposo (reservado, fora da página)
+- [ ] **Medicina regenerativa — fotos** da seção "A dor não interfere apenas no movimento" (descanso, atividade
+      física, autonomia, convívio): naturais, sem dramatizar sofrimento; hoje a seção usa ilustrações
