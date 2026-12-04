@@ -98,7 +98,7 @@ export function JointFigure({
             },
             0,
           )
-          .to(q(".jf-bones, .jf-soft"), { opacity: 0.2, duration: 0.4 }, 0.3)
+          .to(q(".jf-bones, .jf-soft"), { opacity: 0.2, duration: 0.4 }, 0.12)
           .to(q(".jf-field"), { autoAlpha: 1, duration: 0.2 }, 0.45)
           .to(paths, { strokeDashoffset: 0, duration: 0.42, stagger: 0.012, ease: "power1.out" }, 0.45)
           .to(q(".jf-end"), { autoAlpha: 1, duration: 0.15 }, 0.82);

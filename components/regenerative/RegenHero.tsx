@@ -18,9 +18,14 @@ export function RegenHero() {
       <div className="joint-sticky relative overflow-hidden lg:flex lg:min-h-svh lg:items-center">
         <div className="stage-glow pointer-events-none absolute inset-0" aria-hidden="true" />
         <div className="dot-grid pointer-events-none absolute inset-0 opacity-25" aria-hidden="true" />
+        {/* Desktop: protege a leitura do texto quando a articulação ampliada passa por trás dele */}
+        <div
+          className="pointer-events-none absolute inset-y-0 left-0 z-[1] hidden w-[62%] bg-gradient-to-r from-navy-900 from-35% via-navy-900/80 to-transparent lg:block"
+          aria-hidden="true"
+        />
 
         <div className="container-x relative grid gap-12 pb-20 pt-32 lg:grid-cols-12 lg:items-center lg:gap-8 lg:pb-12 lg:pt-28">
-          <div className="lg:col-span-6 xl:col-span-6">
+          <div className="relative z-[2] lg:col-span-6 xl:col-span-6">
             <h1 id="regen-title">
               <span className="eyebrow tick block text-accent">{h.eyebrow}</span>
               <span className="display mt-6 block text-balance text-[clamp(2.4rem,4.5vw,4.3rem)] text-white">

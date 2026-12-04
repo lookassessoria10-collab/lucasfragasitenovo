@@ -1,7 +1,7 @@
 import { contact } from "@/content/home";
 import { mapsSearchHref, serviceCities } from "@/content/locations";
 import { site, whatsappHref } from "@/content/site";
-import { ArrowUpRight, Instagram, Mail, Phone, Pin, Smartphone, WhatsApp } from "@/components/ui/icons";
+import { Instagram, Mail, Phone, Pin, Smartphone, WhatsApp } from "@/components/ui/icons";
 import { ServiceMap } from "./ServiceMap";
 
 type ContactProps = {
@@ -31,7 +31,7 @@ export function Contact({
   ctaLabel = "Agendar pelo WhatsApp",
 }: ContactProps = {}) {
   return (
-    <section id="contato" aria-labelledby="contact-title" className="relative z-10 overflow-hidden bg-navy-900">
+    <section id="contato" aria-labelledby="contact-title" className="relative z-10 overflow-clip bg-navy-900">
       <div
         className="pointer-events-none absolute -right-40 -top-40 size-[36rem] rounded-full bg-[radial-gradient(circle,rgb(0_229_211/0.10),transparent_65%)]"
         aria-hidden="true"
@@ -50,34 +50,49 @@ export function Contact({
             </p>
           </div>
 
-          <ul data-reveal className="mt-12 border-t border-white/10">
+          {/* Um bloco por cidade: nome e agendamento no topo, unidades em linhas simples */}
+          <ul data-reveal className="mt-12 space-y-4">
             {serviceCities.map((c) => (
-              <li data-reveal-item key={c.city} className="grid gap-5 border-b border-white/10 py-8 md:grid-cols-[13rem_1fr] md:gap-8">
-                <div>
-                  <h3 className="display text-2xl md:text-[1.7rem]">{c.city}</h3>
+              <li data-reveal-item key={c.city} className="frame bg-navy-850/60 p-5 sm:p-7">
+                <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-4">
+                  <div className="flex items-baseline gap-3">
+                    <h3 className="display text-[1.6rem] leading-tight md:text-[1.85rem]">{c.city}</h3>
+                    <span className="text-sm text-on-dark">
+                      {c.clinics.length} {c.clinics.length === 1 ? "local" : "locais"}
+                    </span>
+                  </div>
                   <a
                     href={whatsappHref(cityMessage(c.city))}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="mt-3 inline-flex items-center gap-2 text-sm font-semibold text-accent hover:text-accent-soft"
+                    className="inline-flex min-h-11 items-center gap-2 rounded-full border border-accent/45 px-4 text-sm font-semibold text-accent transition-colors hover:border-accent hover:bg-accent hover:text-navy-900"
                   >
-                    Agendar em {c.city} <ArrowUpRight size={15} />
+                    <WhatsApp size={16} /> Agendar em {c.city}
                   </a>
                 </div>
-                <ul className="grid gap-3 sm:grid-cols-2">
+                <ul className="mt-5 divide-y divide-white/8 border-t border-white/8">
                   {c.clinics.map((clinic) => (
-                    <li key={clinic.name} className="rounded-2xl border border-white/8 bg-white/[0.03] p-4">
-                      <p className="font-semibold text-white">{clinic.name}</p>
-                      {clinic.detail && <p className="mt-0.5 text-sm text-on-dark">{clinic.detail}</p>}
-                      {clinic.note && <p className="mt-0.5 text-sm font-medium text-accent-soft">{clinic.note}</p>}
-                      {clinic.address && <p className="mt-2 text-sm text-on-dark">{clinic.address}</p>}
+                    <li key={clinic.name} className="flex items-center justify-between gap-4 py-3.5">
+                      <div className="min-w-0">
+                        <p className="flex flex-wrap items-center gap-x-2.5 gap-y-1 font-semibold text-white">
+                          {clinic.name}
+                          {clinic.note && (
+                            <span className="rounded-full bg-accent/10 px-2.5 py-0.5 text-[0.7rem] font-semibold tracking-wide text-accent-soft ring-1 ring-accent/25">
+                              {clinic.note}
+                            </span>
+                          )}
+                        </p>
+                        {(clinic.detail || clinic.address) && (
+                          <p className="mt-0.5 text-sm text-on-dark">{[clinic.detail, clinic.address].filter(Boolean).join(" · ")}</p>
+                        )}
+                      </div>
                       <a
                         href={mapsSearchHref(clinic, c)}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="mt-3 inline-flex items-center gap-1.5 text-xs font-medium text-white/70 hover:text-white"
+                        className="inline-flex min-h-10 shrink-0 items-center gap-1.5 rounded-full px-3 text-xs font-medium text-white/65 transition-colors hover:bg-white/5 hover:text-white"
                       >
-                        <Pin size={14} /> Ver no mapa
+                        <Pin size={14} /> Mapa
                         <span className="sr-only"> — {clinic.name}, {c.city} (abre em nova aba)</span>
                       </a>
                     </li>
@@ -87,9 +102,22 @@ export function Contact({
             ))}
           </ul>
           {note && <p className="mt-6 max-w-xl text-sm leading-relaxed text-on-dark">{note}</p>}
+          <div data-reveal className="frame mt-4 p-6 sm:p-8">
+            <p className="eyebrow text-white/55">Convênios</p>
+            <ul className="mt-4 flex flex-wrap gap-2">
+              {site.insurance.map((i) => (
+                <li key={i} className="rounded-full border border-white/12 px-3 py-1.5 text-xs font-medium text-white/85">
+                  {i}
+                </li>
+              ))}
+            </ul>
+            <p className="mt-4 text-xs leading-relaxed text-on-dark">
+              A cobertura pode variar conforme o local de atendimento. Confirme com a equipe ao agendar.
+            </p>
+          </div>
         </div>
 
-        <aside data-reveal className="space-y-5 lg:col-span-5 lg:pt-2" aria-label="Contato">
+        <aside data-reveal className="space-y-5 lg:sticky lg:top-28 lg:col-span-5 lg:self-start" aria-label="Contato">
           <div data-reveal-item>
             <ServiceMap />
           </div>
@@ -139,19 +167,6 @@ export function Contact({
             </ul>
           </div>
 
-          <div data-reveal-item className="frame p-6 sm:p-8">
-            <p className="eyebrow text-white/55">Convênios</p>
-            <ul className="mt-4 flex flex-wrap gap-2">
-              {site.insurance.map((i) => (
-                <li key={i} className="rounded-full border border-white/12 px-3 py-1.5 text-xs font-medium text-white/85">
-                  {i}
-                </li>
-              ))}
-            </ul>
-            <p className="mt-4 text-xs leading-relaxed text-on-dark">
-              A cobertura pode variar conforme o local de atendimento. Confirme com a equipe ao agendar.
-            </p>
-          </div>
         </aside>
       </div>
     </section>
