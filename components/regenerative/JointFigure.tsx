@@ -72,7 +72,7 @@ export function JointFigure({
     () => {
       if (isQA()) return;
       const mm = gsap.matchMedia();
-      mm.add("(min-width: 1024px) and (prefers-reduced-motion: no-preference)", () => {
+      mm.add("(min-width: 1024px) and (min-height: 600px) and (prefers-reduced-motion: no-preference)", () => {
         const trigger = root.current?.closest<HTMLElement>("[data-joint-scroll]");
         if (!trigger) return;
         const q = gsap.utils.selector(root);

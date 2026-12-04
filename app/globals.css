@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+/* Desktop com pouca altura (notebooks): compacta blocos que ocupam a tela inteira. */
+@custom-variant short (@media (min-width: 1024px) and (max-height: 820px));
+
 /* ------------------------------------------------------------------
    Identidade visual — extraída da marca, dos posts e da direção visual
    Azul-marinho (confiança) · Ciano/turquesa (tecnologia, movimento)
@@ -331,8 +334,9 @@
 }
 
 /* Medicina regenerativa — abertura fixa no desktop com movimento: a ilustração se aproxima
-   da área destacada enquanto o texto permanece. Fora das camadas para vencer `relative`. */
-@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+   da área destacada enquanto o texto permanece. Fora das camadas para vencer `relative`.
+   Abaixo de 600px de altura a abertura rola normalmente (manter igual ao JointFigure). */
+@media (min-width: 1024px) and (min-height: 600px) and (prefers-reduced-motion: no-preference) {
   .joint-scroll {
     height: 185vh;
   }

@@ -24,18 +24,18 @@ export function RegenHero() {
           aria-hidden="true"
         />
 
-        <div className="container-x relative grid gap-12 pb-20 pt-32 lg:grid-cols-12 lg:items-center lg:gap-8 lg:pb-12 lg:pt-28">
+        <div className="container-x relative grid gap-12 pb-20 pt-32 lg:grid-cols-12 lg:items-center lg:gap-8 lg:pb-12 lg:pt-28 short:pb-8 short:pt-24">
           <div className="relative z-[2] lg:col-span-6 xl:col-span-6">
             <h1 id="regen-title">
               <span className="eyebrow tick block text-accent">{h.eyebrow}</span>
-              <span className="display mt-6 block text-balance text-[clamp(2.4rem,4.5vw,4.3rem)] text-white">
+              <span className="display mt-6 block text-balance text-[clamp(2.4rem,4.5vw,4.3rem)] text-white short:mt-4 short:text-[clamp(2.2rem,min(4.5vw,6.4svh),3.8rem)]">
                 {h.title}
               </span>
             </h1>
-            <p className="mt-6 max-w-[34rem] text-[1.075rem] leading-relaxed text-on-dark text-pretty md:text-lg">
+            <p className="mt-6 max-w-[34rem] text-[1.075rem] leading-relaxed text-on-dark text-pretty md:text-lg short:mt-4 short:text-base">
               {h.lead}
             </p>
-            <div className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-4">
+            <div className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-4 short:mt-6">
               <Button href={whatsappHref(regenerativeWhatsapp.general)} icon={<WhatsApp size={18} />}>
                 {h.primaryCta}
               </Button>
@@ -50,7 +50,7 @@ export function RegenHero() {
               </a>
             </div>
 
-            <div className="mt-10 flex items-center gap-4">
+            <div className="mt-10 flex items-center gap-4 short:mt-6">
               <Image
                 src="/images/dr-lucas-fraga-avatar.jpg"
                 alt=""
