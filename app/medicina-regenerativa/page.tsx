@@ -18,6 +18,7 @@ import {
   regenerativeWhatsapp,
 } from "@/content/regenerative";
 import { site } from "@/content/site";
+import { Testimonials } from "@/components/sections/Testimonials";
 import { jsonLdScript, medicalPageJsonLd } from "@/lib/seo";
 
 const shareTitle = `${regenerativeSeo.title} | ${site.name}`;
@@ -58,6 +59,7 @@ export default function RegenerativeMedicinePage() {
         <DailyImpact />
         <Resources />
         <DoctorIntro />
+        <Testimonials />
         <Contact
           eyebrow={regenerativeContact.eyebrow}
           title={regenerativeContact.title}

@@ -146,12 +146,13 @@ antigo (`/sobre-mim`, `/blog`, `/fale-conosco`, `/conteudos/<slug>` …). Os slu
 - [ ] **Link do app iOS** (o site anterior não tinha link válido)
 - [ ] **Revisar os 9 artigos** (reescritos de forma resumida) e migrar os demais 21 do site antigo, que hoje redirecionam para `/conteudos`
 - [ ] Validar termos como "especialista" na comunicação, conforme registro de qualificação
-- [ ] Depoimentos de pacientes **não** foram incluídos por cautela com as regras de publicidade médica
+- [ ] Avaliações de pacientes (Google) em `content/testimonials.ts`, exibidas sem data na home e na medicina regenerativa —
+      Dr. Lucas validar as que citam resultado (Res. CFM 2.336/2023)
 - [ ] **Medicina regenerativa** — Dr. Lucas revisar: textos de PRP (Res. CFM 2.464/2026), ondas de choque e SIS
       (disponibilidade dos equipamentos e locais), manter ou retirar o bloco educativo do aspirado de medula óssea
       (Parecer CFM 43/2016) e definir técnica/indicação do enxerto de tecido adiposo (reservado, fora da página)
 - [ ] **Pedidos do Dr. Lucas (dez/2026) a confirmar:** novo e-mail de contato (`site.email`); como apresentar o
-      aspirado de medula óssea sem o rótulo "Em pesquisa" (Parecer CFM 43/2016); depoimentos de pacientes; convênios
+      aspirado de medula óssea sem o rótulo "Em pesquisa" (Parecer CFM 43/2016); convênios
       Assefaz e Amil (citados nas campanhas, não estão em `site.insurance`)
 - [ ] **Medicina regenerativa — fotos** da seção "A dor não interfere apenas no movimento" (descanso, atividade
       física, autonomia, convívio): naturais, sem dramatizar sofrimento; hoje a seção usa ilustrações

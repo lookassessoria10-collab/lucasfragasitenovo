@@ -8,6 +8,7 @@ import { FinalCta } from "@/components/sections/FinalCta";
 import { Hero } from "@/components/sections/Hero";
 import { ShoulderStory } from "@/components/sections/ShoulderStory";
 import { Surgery } from "@/components/sections/Surgery";
+import { Testimonials } from "@/components/sections/Testimonials";
 import { Stage } from "@/components/three/Stage";
 
 export const metadata: Metadata = {
@@ -36,6 +37,7 @@ export default function Home() {
           <Care />
         </div>
         <Surgery />
+        <Testimonials />
         <Contact />
         <div data-stage>
           <FinalCta />
