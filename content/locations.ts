@@ -33,7 +33,6 @@ export const serviceCities: ServiceCity[] = [
       { name: "Hospital Santa Izabel", detail: "Santa Casa da Bahia" },
       { name: "CORTE", detail: "Ortopedia e Traumatologia" },
       { name: "IPS" },
-      { name: "Hospital Prohope" },
     ],
   },
   {
@@ -44,7 +43,6 @@ export const serviceCities: ServiceCity[] = [
       { name: "Santa Emília Ortopedia" },
       { name: "HTO", detail: "Hospital Geral", note: "Apenas cirurgia" },
       { name: "Artrus", detail: "Ortopedia e Traumatologia" },
-      { name: "Cliort" },
     ],
   },
   {
@@ -53,7 +51,6 @@ export const serviceCities: ServiceCity[] = [
     coords: { lat: -12.7, lon: -38.32 },
     clinics: [
       { name: "Hospital Santa Helena", detail: "Hospital · Clínica · Laboratório" },
-      { name: "Prime Day Hospital", note: "Apenas cirurgia" },
     ],
   },
   {

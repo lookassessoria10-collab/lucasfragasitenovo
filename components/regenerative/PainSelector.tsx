@@ -119,11 +119,19 @@ export function PainSelector() {
                   </li>
                 ))}
               </ul>
+              <p className="mt-6 text-sm font-semibold text-ink">{s.conditionsTitle}</p>
+              <ul className="mt-3 flex flex-wrap gap-2">
+                {region.conditions.map((c) => (
+                  <li key={c} className="rounded-full bg-mist px-3 py-1.5 text-[0.82rem] font-medium text-ink-soft ring-1 ring-ink/8">
+                    {c}
+                  </li>
+                ))}
+              </ul>
             </div>
           </div>
 
           <div className="col-span-2 flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-8 lg:col-span-7 lg:col-start-6 lg:self-start">
-          <Button href={whatsappHref(regenerativeWhatsapp.region(region.label))} icon={<WhatsApp size={18} />}>
+          <Button href={whatsappHref(regenerativeWhatsapp.region(region.label))} icon={<WhatsApp size={18} />} className="shrink-0 whitespace-nowrap">
             {s.cta}
           </Button>
           <p className="max-w-[24rem] text-sm leading-relaxed text-ink-soft">{s.disclaimer}</p>

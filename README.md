@@ -150,5 +150,8 @@ antigo (`/sobre-mim`, `/blog`, `/fale-conosco`, `/conteudos/<slug>` …). Os slu
 - [ ] **Medicina regenerativa** — Dr. Lucas revisar: textos de PRP (Res. CFM 2.464/2026), ondas de choque e SIS
       (disponibilidade dos equipamentos e locais), manter ou retirar o bloco educativo do aspirado de medula óssea
       (Parecer CFM 43/2016) e definir técnica/indicação do enxerto de tecido adiposo (reservado, fora da página)
+- [ ] **Pedidos do Dr. Lucas (dez/2026) a confirmar:** novo e-mail de contato (`site.email`); como apresentar o
+      aspirado de medula óssea sem o rótulo "Em pesquisa" (Parecer CFM 43/2016); depoimentos de pacientes; convênios
+      Assefaz e Amil (citados nas campanhas, não estão em `site.insurance`)
 - [ ] **Medicina regenerativa — fotos** da seção "A dor não interfere apenas no movimento" (descanso, atividade
       física, autonomia, convívio): naturais, sem dramatizar sofrimento; hoje a seção usa ilustrações

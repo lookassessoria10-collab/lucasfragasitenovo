@@ -14,6 +14,7 @@ export const BODY_POINTS: Record<BodyRegion, { x: number; y: number }> = {
   coluna: { x: 100, y: 170 },
   quadril: { x: 131, y: 222 },
   joelho: { x: 121, y: 334 },
+  pe: { x: 78, y: 430 },
 };
 
 /** Posição do ponto em % da largura/altura da figura. */

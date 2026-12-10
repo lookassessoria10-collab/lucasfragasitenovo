@@ -25,7 +25,7 @@ export const regenerativeAnchors = {
   resources: "possibilidades",
 };
 
-export type BodyRegion = "ombro" | "cotovelo" | "coluna" | "quadril" | "joelho";
+export type BodyRegion = "ombro" | "cotovelo" | "coluna" | "quadril" | "joelho" | "pe";
 
 export const regenerativeWhatsapp = {
   /** Botões gerais da página (também usada pelo header e pela barra/botão flutuante nesta rota). */
@@ -58,6 +58,7 @@ export const regenerativeHero = {
     { region: "ombro", label: "Ombro", phrase: "A dor está atrapalhando suas noites?" },
     { region: "quadril", label: "Quadril", phrase: "Caminhar já não é tão confortável?" },
     { region: "coluna", label: "Coluna", phrase: "A dor nas costas mudou sua rotina?" },
+    { region: "pe", label: "Pé e tornozelo", phrase: "Os primeiros passos do dia estão doendo?" },
   ] satisfies { region: BodyRegion; label: string; phrase: string }[],
 };
 
@@ -69,6 +70,8 @@ export const regenerativeSelector = {
   title: "Onde a dor está limitando você?",
   lead: "Selecione a região que mais incomoda e conheça situações que podem indicar a necessidade de uma avaliação ortopédica.",
   question: "Você sente dor ao:",
+  /** Título da lista de patologias (exemplos; não é diagnóstico nem indicação de procedimento). */
+  conditionsTitle: "Condições que costumam ser avaliadas",
   cta: "Quero avaliar essa dor",
   disclaimer: "Não é um teste nem um diagnóstico: é um ponto de partida para a conversa na consulta.",
   regions: [
@@ -76,11 +79,13 @@ export const regenerativeSelector = {
       id: "ombro",
       label: "Ombro",
       items: ["Levantar o braço?", "Vestir uma camisa?", "Dormir de lado?", "Alcançar objetos?"],
+      conditions: ["Lesões do manguito rotador", "Tendinites", "Bursites", "Artrose do ombro"],
     },
     {
       id: "cotovelo",
       label: "Cotovelo",
       items: ["Segurar objetos?", "Carregar sacolas?", "Realizar movimentos repetitivos?", "Praticar esportes?"],
+      conditions: ["Epicondilite lateral", "Tendinites do cotovelo"],
     },
     {
       id: "coluna",
@@ -91,18 +96,27 @@ export const regenerativeSelector = {
         "Levantar da cama?",
         "Realizar atividades do dia a dia?",
       ],
+      conditions: ["Dor na coluna", "Dor no pescoço (cervical)"],
     },
     {
       id: "quadril",
       label: "Quadril",
       items: ["Caminhar?", "Levantar depois de muito tempo sentado?", "Subir escadas?", "Dormir de lado?"],
+      conditions: ["Bursite do quadril", "Tendinopatias do quadril", "Artrose do quadril"],
     },
     {
       id: "joelho",
       label: "Joelho",
       items: ["Subir ou descer escadas?", "Levantar de uma cadeira?", "Caminhar por longos períodos?", "Praticar exercícios?"],
+      conditions: ["Osteoartrite (artrose) do joelho", "Lesões de cartilagem", "Tendinopatias"],
     },
-  ] satisfies { id: BodyRegion; label: string; items: string[] }[],
+    {
+      id: "pe",
+      label: "Pé e tornozelo",
+      items: ["Dar os primeiros passos ao acordar?", "Ficar muito tempo em pé?", "Caminhar ou correr?", "Praticar esportes?"],
+      conditions: ["Fascite plantar", "Tendinopatias relacionadas ao esporte"],
+    },
+  ] satisfies { id: BodyRegion; label: string; items: string[]; conditions: string[] }[],
   /** Região aberta ao carregar. */
   initial: "joelho" as BodyRegion,
 };
